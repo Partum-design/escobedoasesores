@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Conoce los servicios de asesoría financiera de Ara Escobedo: Planeación de retiro, seguros de vida, protección patrimonial y más.">
+<title>Servicios — Ara Escobedo Asesoría Financiera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   VARIABLES & RESET
+───────────────────────────────────────── */
+:root {
+  --navy:       #0d1b2a;
+  --navy-mid:   #162234;
+  --navy-light: #1e3050;
+  --navy-deep:  #080f19;
+  --gold:       #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim:   rgba(201,168,76,.18);
+  --white:      #ffffff;
+  --off-white:  #f5f6f8;
+  --text-main:  #1a2840;
+  --text-muted: #6a7a90;
+  --ease:       cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Montserrat',sans-serif; background:var(--off-white); color:var(--text-main); overflow-x:hidden; font-weight:500; }
+
+/* ─────────────────────────────────────────
+   CURSOR
+───────────────────────────────────────── */
+.cursor      { width:8px; height:8px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:screen; transition:transform .15s ease; }
+.cursor-ring { width:40px; height:40px; border:1.5px solid rgba(201,168,76,.5); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .12s ease, top .12s ease; }
+@media (pointer:coarse) { .cursor, .cursor-ring { display:none !important; } }
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 60px;
+  transition:background .45s var(--ease-out), padding .45s var(--ease-out), box-shadow .45s;
+}
+nav.scrolled {
+  background:rgba(13,27,42,.97); backdrop-filter:blur(20px);
+  padding:8px 60px;
+  border-bottom:1px solid var(--gold-dim);
+  box-shadow:0 8px 40px rgba(0,0,0,.3);
+}
+.nav-logo { display:flex; align-items:center; text-decoration:none; z-index:1002; }
+.nav-logo img { height:85px; width:auto; object-fit:contain; transition:height .45s var(--ease-out); }
+nav.scrolled .nav-logo img { height:65px; } /* Ajuste a 65px */
+.nav-links { display:flex; align-items:center; gap:36px; list-style:none; }
+.nav-links a { font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; color:rgba(255,255,255,.75); position:relative; transition:color .3s; }
+.nav-links a::after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background:var(--gold); transition:width .3s; }
+.nav-links a:hover, .nav-links a.active { color:var(--white); }
+.nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+.nav-cta { background:transparent; border:1.5px solid var(--gold); color:var(--gold)!important; padding:10px 26px; border-radius:2px; font-weight:800!important; transition:background .3s, color .3s!important; }
+.nav-cta:hover { background:var(--gold)!important; color:var(--navy)!important; }
+.nav-cta::after { display:none!important; }
+.menu-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1002; padding:8px; }
+.menu-toggle span { width:26px; height:2px; background:var(--white); transition:.3s ease; border-radius:2px; }
+
+/* ─────────────────────────────────────────
+   SHARED
+───────────────────────────────────────── */
+section { position:relative; }
+.section-inner { max-width:1200px; margin:0 auto; padding:0 60px; }
+.section-tag { display:inline-flex; align-items:center; gap:12px; font-size:.68rem; font-weight:800; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+.section-tag::before { content:''; display:block; width:24px; height:1.5px; background:var(--gold); }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:700; line-height:1.06; }
+.section-title em { font-style:italic; color:var(--gold); font-weight:600; }
+
+@keyframes fadeUp   { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes scaleIn  { from { opacity:0; transform:scaleX(0); } to { opacity:1; transform:scaleX(1); } }
+@keyframes pulse    { 0%,100% { transform:translate(-50%,-50%) scale(1); opacity:1; } 50% { transform:translate(-50%,-50%) scale(1.1); opacity:.7; } }
+
+/* ─────────────────────────────────────────
+   HERO — FULL VIEWPORT
+───────────────────────────────────────── */
+#inner-hero {
+  position:relative; min-height:100vh; display:flex;
+  align-items:center; overflow:hidden; /* Cambiado a center para mejor visibilidad */
+  background:var(--navy-deep);
+  padding-top: 100px; /* Ajuste para que el nav no tape el contenido */
+}
+.hero-video {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; z-index:0; pointer-events:none; opacity:.45;
+}
+.hero-overlay {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(
+    to bottom,
+    rgba(8,15,25,.6) 0%,
+    rgba(13,27,42,.55) 40%,
+    rgba(13,27,42,.92) 75%,
+    rgba(8,15,25,1) 100%
+  );
+}
+.hero-grid {
+  position:absolute; inset:0; z-index:1;
+  background-image:
+    linear-gradient(rgba(201,168,76,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.035) 1px, transparent 1px);
+  background-size:70px 70px;
+  mask-image:radial-gradient(ellipse 70% 90% at 50% 60%, black 30%, transparent 80%);
+}
+.hero-glow {
+  position:absolute; width:900px; height:900px; border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 65%);
+  right:-200px; top:-200px; z-index:1; pointer-events:none;
+  animation:heroGlowPulse 8s ease-in-out infinite;
+}
+@keyframes heroGlowPulse { 0%,100%{opacity:.8;transform:scale(1);} 50%{opacity:1;transform:scale(1.06);} }
+.hero-accent-line {
+  position:absolute; left:60px; bottom:0; width:1px; height:180px; z-index:2;
+  background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+  animation:fadeIn 1.2s 1s ease both;
+}
+.inner-hero-content {
+  position:relative; z-index:3;
+  width:100%; max-width:1200px; margin:0 auto;
+  padding:0 60px 60px; /* Ajuste de padding inferior */
+  display:grid; grid-template-columns:1fr 380px; gap:60px; align-items:center;
+}
+.hero-left { animation:fadeUp .9s .2s ease both; }
+.hero-breadcrumb {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.65rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase;
+  color:rgba(255,255,255,.45); margin-bottom:32px;
+}
+.hero-breadcrumb a { color:rgba(255,255,255,.45); text-decoration:none; transition:color .3s; }
+.hero-breadcrumb a:hover { color:var(--gold); }
+.hero-breadcrumb span { color:rgba(255,255,255,.25); }
+.hero-tag-line {
+  display:inline-flex; align-items:center; gap:12px;
+  font-size:.68rem; font-weight:800; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:24px;
+}
+.hero-tag-line::before { content:''; display:block; width:36px; height:1.5px; background:var(--gold); }
+.inner-hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem, 7vw, 5.6rem);
+  font-weight:700; color:var(--white);
+  line-height:1.03; letter-spacing:.01em;
+  margin-bottom:28px;
+}
+.inner-hero-title em { color:var(--gold); font-style:italic; font-weight:600; }
+.inner-hero-desc {
+  font-size:.94rem; font-weight:500; line-height:1.88;
+  color:rgba(255,255,255,.65); max-width:560px; margin-bottom:48px;
+}
+.hero-cta-row { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:var(--navy);
+  font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  text-decoration:none; padding:17px 38px; border-radius:2px;
+  box-shadow:0 8px 36px rgba(201,168,76,.3);
+  transition:all .4s var(--ease-out);
+}
+.btn-primary:hover { background:var(--gold-light); transform:translateY(-3px); box-shadow:0 20px 50px rgba(201,168,76,.42); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(255,255,255,.65); text-decoration:none;
+  border-bottom:1.5px solid rgba(255,255,255,.2); padding-bottom:4px;
+  transition:all .3s;
+}
+.btn-ghost:hover { color:var(--gold); border-color:var(--gold); gap:14px; }
+
+/* Hero right panel */
+.hero-right { animation:fadeUp .9s .45s ease both; }
+.hero-service-list {
+  background:rgba(22,34,52,.7); backdrop-filter:blur(24px);
+  border:1px solid rgba(201,168,76,.2); border-radius:6px;
+  overflow:hidden;
+}
+.hero-service-item {
+  display:flex; align-items:center; gap:18px;
+  padding:20px 28px; border-bottom:1px solid rgba(201,168,76,.1);
+  transition:background .3s; cursor:default;
+}
+.hero-service-item:last-child { border-bottom:none; }
+.hero-service-item:hover { background:rgba(201,168,76,.07); }
+.hsi-num {
+  font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600;
+  color:rgba(201,168,76,.5); min-width:28px;
+}
+.hsi-name { font-size:.78rem; font-weight:700; letter-spacing:.06em; color:rgba(255,255,255,.8); flex:1; }
+.hsi-arrow { color:rgba(201,168,76,.5); transition:transform .3s, color .3s; }
+.hero-service-item:hover .hsi-arrow { transform:translateX(5px); color:var(--gold); }
+
+/* ─────────────────────────────────────────
+   STATS STRIP
+───────────────────────────────────────── */
+#stats-strip { background:var(--navy); border-top:1px solid rgba(201,168,76,.1); }
+.stats-inner { display:grid; grid-template-columns:repeat(4,1fr); }
+.stat-block {
+  padding:48px 36px; text-align:center;
+  border-right:1px solid rgba(201,168,76,.1);
+  position:relative; overflow:hidden;
+  transition:background .4s;
+}
+.stat-block:last-child { border-right:none; }
+.stat-block::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform:scaleX(0); transform-origin:center;
+  transition:transform .5s var(--ease-out);
+}
+.stat-block:hover { background:rgba(201,168,76,.05); }
+.stat-block:hover::before { transform:scaleX(1); }
+.stat-num {
+  font-family:'Cormorant Garamond',serif; font-size:3.4rem;
+  font-weight:700; color:var(--gold); line-height:1; display:block;
+}
+.stat-label {
+  font-size:.63rem; font-weight:700; letter-spacing:.22em;
+  text-transform:uppercase; color:rgba(255,255,255,.45); margin-top:10px; display:block;
+}
+
+/* ─────────────────────────────────────────
+   INTRO TEXT
+───────────────────────────────────────── */
+#intro-text { background:var(--off-white); padding:100px 0 80px; }
+.intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; }
+.intro-left {}
+.intro-right {}
+.intro-desc { font-size:.95rem; line-height:1.92; color:var(--text-muted); margin-top:24px; }
+.intro-highlight {
+  margin-top:40px; padding:28px 32px;
+  background:var(--navy); border-radius:4px;
+  border-left:3px solid var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.32rem; font-style:italic; font-weight:600;
+  color:var(--white); line-height:1.6;
+}
+.intro-pillars { display:flex; flex-direction:column; gap:0; }
+.intro-pillar {
+  display:flex; align-items:center; gap:24px;
+  padding:24px 0; border-bottom:1px solid rgba(0,0,0,.07);
+  transition:padding-left .35s var(--ease-out);
+}
+.intro-pillar:first-child { border-top:1px solid rgba(0,0,0,.07); }
+.intro-pillar:hover { padding-left:10px; }
+.pillar-icon {
+  width:52px; height:52px; flex-shrink:0; border-radius:4px;
+  background:var(--navy); display:flex; align-items:center; justify-content:center;
+  transition:background .35s;
+}
+.intro-pillar:hover .pillar-icon { background:rgba(13,27,42,.85); }
+.pillar-name { font-size:.82rem; font-weight:800; letter-spacing:.08em; color:var(--text-main); margin-bottom:4px; }
+.pillar-desc { font-size:.78rem; font-weight:500; color:var(--text-muted); line-height:1.5; }
+
+/* ─────────────────────────────────────────
+   SERVICES SECTION
+───────────────────────────────────────── */
+#services-detail {
+  background:var(--white); padding:120px 0 140px;
+  position:relative; overflow:hidden;
+}
+#services-detail::before {
+  content:''; position:absolute; inset:0;
+  background-image:radial-gradient(rgba(201,168,76,.08) 1px, transparent 1px);
+  background-size:40px 40px; opacity:.4;
+}
+.services-header { text-align:center; margin-bottom:56px; position:relative; z-index:1; }
+.services-header .section-tag { justify-content:center; }
+
+/* FILTER TABS */
+.filter-tabs {
+  display:flex; justify-content:center; gap:8px;
+  margin-bottom:72px; flex-wrap:wrap; position:relative; z-index:1;
+}
+.filter-tab {
+  padding:10px 26px; border:1.5px solid rgba(13,27,42,.12);
+  border-radius:100px; font-size:.68rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--text-muted); background:transparent;
+  cursor:pointer; transition:all .35s var(--ease-out);
+}
+.filter-tab:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,.04); }
+.filter-tab.active { background:var(--navy); border-color:var(--navy); color:var(--white); box-shadow:0 8px 24px rgba(13,27,42,.18); }
+
+/* ── SERVICE ENTRIES (alternating horizontal) ── */
+.services-list { display:flex; flex-direction:column; gap:2px; position:relative; z-index:1; }
+
+.svc-entry {
+  display:grid; grid-template-columns:1fr 1fr;
+  background:var(--off-white); overflow:hidden;
+  border-radius:0; position:relative;
+  transition:box-shadow .5s var(--ease-out);
+  cursor:default;
+}
+.svc-entry:hover { box-shadow:0 24px 70px rgba(13,27,42,.12); z-index:2; }
+.svc-entry.reverse { direction:rtl; }
+.svc-entry.reverse > * { direction:ltr; }
+
+/* Image side */
+.svc-img-wrap {
+  position:relative; overflow:hidden; min-height:340px;
+}
+.svc-img-wrap img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.2s var(--ease-out);
+}
+.svc-entry:hover .svc-img-wrap img { transform:scale(1.07); }
+.svc-img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(13,27,42,.55) 0%, rgba(13,27,42,.1) 100%);
+  transition:opacity .5s;
+}
+.svc-entry:hover .svc-img-overlay { opacity:.7; }
+.svc-num-big {
+  position:absolute; top:20px; left:28px;
+  font-family:'Cormorant Garamond',serif; font-size:6rem; font-weight:700;
+  color:rgba(255,255,255,.13); line-height:1; user-select:none;
+  transition:color .5s;
+}
+.svc-entry:hover .svc-num-big { color:rgba(201,168,76,.2); }
+.svc-cat-badge {
+  position:absolute; bottom:24px; left:24px;
+  background:var(--gold); color:var(--navy);
+  font-size:.62rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  padding:6px 14px; border-radius:100px;
+}
+
+/* Content side */
+.svc-body {
+  padding:56px 60px; display:flex; flex-direction:column; justify-content:center;
+  background:var(--white); position:relative; overflow:hidden;
+  transition:background .4s;
+}
+.svc-body::before {
+  content:''; position:absolute; top:0; left:0; bottom:0; width:3px;
+  background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+  transform:scaleY(0); transition:transform .5s var(--ease-out);
+}
+.svc-entry:hover .svc-body::before { transform:scaleY(1); }
+.svc-entry.reverse .svc-body::before { left:auto; right:0; }
+
+.svc-tag { font-size:.64rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.svc-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.7rem,3vw,2.4rem); font-weight:700; color:var(--text-main); line-height:1.12; margin-bottom:18px; }
+.svc-desc { font-size:.85rem; font-weight:500; line-height:1.85; color:var(--text-muted); margin-bottom:28px; }
+
+/* Features */
+.svc-feats { list-style:none; display:flex; flex-direction:column; gap:0; margin-bottom:36px; }
+.svc-feat {
+  display:flex; align-items:center; gap:14px;
+  padding:11px 0; border-bottom:1px solid rgba(0,0,0,.06); font-size:.8rem;
+  font-weight:600; color:var(--text-main);
+}
+.svc-feat:first-child { border-top:1px solid rgba(0,0,0,.06); }
+.svc-feat-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--gold); flex-shrink:0;
+}
+
+/* CTA link */
+.svc-link {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--navy); text-decoration:none;
+  border-bottom:2px solid var(--navy); padding-bottom:4px; align-self:flex-start;
+  transition:color .3s, border-color .3s, gap .3s;
+}
+.svc-link:hover { color:var(--gold); border-color:var(--gold); gap:16px; }
+
+/* DARK VARIANT */
+.svc-entry.dark .svc-body { background:var(--navy); }
+.svc-entry.dark .svc-title { color:var(--white); }
+.svc-entry.dark .svc-desc { color:rgba(255,255,255,.6); }
+.svc-entry.dark .svc-feats { border-color:rgba(255,255,255,.07); }
+.svc-entry.dark .svc-feat { color:rgba(255,255,255,.82); border-bottom-color:rgba(255,255,255,.07); }
+.svc-entry.dark .svc-feat:first-child { border-top-color:rgba(255,255,255,.07); }
+.svc-entry.dark .svc-link { color:var(--gold); border-color:rgba(201,168,76,.4); }
+.svc-entry.dark .svc-link:hover { color:var(--gold-light); border-color:var(--gold-light); }
+
+/* ─────────────────────────────────────────
+   PROCESS SECTION
+───────────────────────────────────────── */
+#process {
+  background:var(--navy); padding:120px 0;
+  position:relative; overflow:hidden;
+}
+#process::before {
+  content:''; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.process-header { text-align:center; margin-bottom:80px; }
+.process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+.process-steps::before {
+  content:''; position:absolute; top:36px; left:12.5%; right:12.5%; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold-dim), var(--gold-dim), transparent);
+  z-index:0;
+}
+.process-step {
+  text-align:center; padding:0 20px; position:relative; z-index:1;
+}
+.step-num-wrap {
+  width:72px; height:72px; border-radius:50%;
+  border:1.5px solid var(--gold-dim);
+  background:var(--navy-mid);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 28px;
+  transition:background .4s var(--ease-out), border-color .4s, transform .4s var(--ease-out);
+  position:relative;
+}
+.process-step:hover .step-num-wrap {
+  background:var(--gold); border-color:var(--gold); transform:scale(1.1);
+}
+.step-num {
+  font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700;
+  color:var(--gold); transition:color .4s;
+}
+.process-step:hover .step-num { color:var(--navy); }
+.step-title { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:var(--white); margin-bottom:12px; }
+.step-desc { font-size:.8rem; font-weight:500; line-height:1.75; color:rgba(255,255,255,.5); }
+
+/* ─────────────────────────────────────────
+   BROCHURE BAND
+───────────────────────────────────────── */
+#brochure-band {
+  background:linear-gradient(135deg, #08131e, #162234);
+  padding:90px 0; position:relative; overflow:hidden;
+}
+#brochure-band::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(rgba(201,168,76,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.brochure-inner {
+  position:relative; z-index:1;
+  display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+}
+.brochure-text h3 { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:700; color:var(--white); margin-bottom:14px; }
+.brochure-text h3 em { color:var(--gold); font-style:italic; }
+.brochure-text p { font-size:.88rem; font-weight:500; color:rgba(255,255,255,.6); max-width:460px; line-height:1.75; }
+.btn-download {
+  display:inline-flex; align-items:center; gap:12px;
+  border:1.5px solid var(--gold); color:var(--gold);
+  font-size:.74rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+  text-decoration:none; padding:18px 38px; border-radius:2px;
+  transition:all .4s var(--ease-out);
+}
+.btn-download:hover { background:var(--gold); color:var(--navy); transform:translateY(-3px); box-shadow:0 16px 44px rgba(201,168,76,.35); }
+
+/* ─────────────────────────────────────────
+   CTA BAND
+───────────────────────────────────────── */
+#cta-band {
+  background:var(--off-white); padding:130px 0; text-align:center; position:relative; overflow:hidden;
+}
+.cta-inner { position:relative; z-index:1; }
+.cta-ornament {
+  width:80px; height:1px; background:var(--gold); margin:0 auto 36px;
+}
+.cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,5vw,4.6rem); font-weight:700; line-height:1.08; margin-bottom:24px; color:var(--text-main); }
+.cta-title em { font-style:italic; color:var(--gold); }
+.cta-sub { font-size:.9rem; font-weight:500; color:var(--text-muted); max-width:460px; margin:0 auto 52px; line-height:1.85; }
+.cta-actions { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+.cta-btn-dark {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--navy); color:var(--white);
+  font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  text-decoration:none; padding:17px 38px; border-radius:2px;
+  box-shadow:0 8px 28px rgba(13,27,42,.2);
+  transition:all .4s var(--ease-out);
+}
+.cta-btn-dark:hover { background:var(--gold); color:var(--navy); transform:translateY(-3px); box-shadow:0 20px 48px rgba(201,168,76,.35); }
+.cta-btn-outline {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1.5px solid rgba(13,27,42,.2); color:var(--text-main);
+  font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  text-decoration:none; padding:17px 38px; border-radius:2px;
+  transition:all .4s var(--ease-out);
+}
+.cta-btn-outline:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,.04); }
+/* Trust row */
+.cta-trust { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:52px; padding-top:48px; border-top:1px solid rgba(0,0,0,.08); }
+.trust-item { display:flex; align-items:center; gap:10px; font-size:.72rem; font-weight:600; letter-spacing:.08em; color:var(--text-muted); text-transform:uppercase; }
+.trust-item svg { color:var(--gold); }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer { background:#060e18; padding:90px 60px 44px; color:var(--white); }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr; gap:60px; padding-bottom:50px; border-bottom:1px solid rgba(201,168,76,.1); }
+.footer-logo-img { height:52px; width:auto; object-fit:contain; margin-bottom:18px; }
+.footer-col-title { color:var(--gold); font-size:.76rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; margin-bottom:26px; }
+.footer-desc { color:rgba(255,255,255,.55); font-size:.86rem; font-weight:500; line-height:1.82; margin-bottom:24px; max-width:300px; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:14px; }
+.footer-links a { color:rgba(255,255,255,.55); text-decoration:none; font-size:.86rem; font-weight:500; transition:color .3s, padding-left .3s; }
+.footer-links a:hover { color:var(--gold); padding-left:6px; }
+.footer-contact-info { display:flex; flex-direction:column; gap:18px; }
+.footer-contact-item { display:flex; align-items:flex-start; gap:12px; color:rgba(255,255,255,.55); font-size:.86rem; font-weight:500; line-height:1.6; }
+.footer-contact-item svg { width:18px; height:18px; color:var(--gold); flex-shrink:0; margin-top:2px; }
+.footer-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; padding-top:34px; }
+.footer-copy { font-size:.74rem; font-weight:500; color:rgba(255,255,255,.35); letter-spacing:.05em; }
+.footer-social { display:flex; gap:10px; }
+.social-btn { width:40px; height:40px; border:1.5px solid rgba(201,168,76,.22); border-radius:3px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.55); text-decoration:none; transition:all .35s var(--ease-out); }
+.social-btn:hover { background:var(--gold); border-color:var(--gold); color:var(--navy); transform:translateY(-3px); }
+
+/* ─────────────────────────────────────────
+   REVEAL
+───────────────────────────────────────── */
+.reveal { opacity:0; transform:translateY(44px); transition:opacity .85s var(--ease-out), transform .85s var(--ease-out); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal.delay-1 { transition-delay:.12s; }
+.reveal.delay-2 { transition-delay:.24s; }
+.reveal.delay-3 { transition-delay:.36s; }
+.reveal.delay-4 { transition-delay:.48s; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width:1024px) {
+  nav { padding:14px 40px; }
+  nav.scrolled { padding:8px 40px; }
+  .section-inner { padding:0 40px; }
+  .inner-hero-content { grid-template-columns:1fr; padding:0 40px 80px; }
+  .hero-right { display:none; }
+  .stats-inner { grid-template-columns:repeat(2,1fr); }
+  .stat-block:nth-child(2) { border-right:none; }
+  .stat-block:nth-child(3) { border-top:1px solid rgba(201,168,76,.1); }
+  .intro-grid { grid-template-columns:1fr; gap:50px; }
+  .svc-entry { grid-template-columns:1fr; }
+  .svc-entry.reverse { direction:ltr; }
+  .svc-img-wrap { min-height:280px; }
+  .svc-body { padding:44px 44px; }
+  .svc-entry.reverse .svc-body::before { left:0; right:auto; }
+  .process-steps { grid-template-columns:repeat(2,1fr); gap:40px; }
+  .process-steps::before { display:none; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px) {
+  nav { padding:12px 24px; }
+  nav.scrolled { padding:8px 24px; }
+  .nav-logo img { height:65px; }
+  nav.scrolled .nav-logo img { height:55px; }
+  .menu-toggle { display:flex; }
+  .nav-links { position:fixed; top:0; right:-100%; width:100%; height:100vh; background:rgba(13,27,42,.98); backdrop-filter:blur(20px); flex-direction:column; justify-content:center; gap:40px; transition:right .4s var(--ease); z-index:1001; }
+  .nav-links.active { right:0; }
+  .nav-links a { font-size:1.2rem; }
+  .menu-toggle.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-toggle.active span:nth-child(2) { opacity:0; }
+  .menu-toggle.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .section-inner { padding:0 24px; }
+  .inner-hero-content { padding:0 24px 70px; }
+  .inner-hero-title { font-size:clamp(2.6rem,10vw,3.8rem); }
+  .hero-cta-row { flex-direction:column; align-items:flex-start; }
+  .hero-accent-line { display:none; }
+  .svc-body { padding:36px 28px; }
+  .svc-entry.dark .svc-body::before { background:none; }
+  .process-steps { grid-template-columns:1fr; }
+  .brochure-inner { flex-direction:column; text-align:center; }
+  .brochure-text p { margin:0 auto; }
+  .cta-trust { flex-direction:column; align-items:center; gap:24px; }
+  footer { padding:60px 24px 32px; }
+  .footer-top { grid-template-columns:1fr; gap:40px; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .footer-social { justify-content:center; }
+}
+@media (max-width:480px) {
+  .stats-inner { grid-template-columns:1fr; }
+  .stat-block { border-right:none!important; border-top:1px solid rgba(201,168,76,.1); }
+  .stat-block:first-child { border-top:none; }
+  .filter-tabs { gap:6px; }
+  .filter-tab { font-size:.62rem; padding:8px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="Imagenes/logo.png" alt="Ara Escobedo Logo">
+  </a>
+  <div class="menu-toggle" id="mobile-menu" role="button" tabindex="0" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="nav-link">Inicio</a></li>
+    <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+    <li><a href="services.html" class="nav-link active">Servicios</a></li>
+    <li><a href="contacto.html" class="nav-cta nav-link">Contáctame</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="inner-hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto"
+    poster="Imagenes/bussines.jpg">
+    <source src="https://videos.pexels.com/video-files/3127887/3127887-uhd_2560_1440_30fps.mp4" type="video/mp4">
+    <source src="https://videos.pexels.com/video-files/3127887/3127887-hd_1920_1080_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="inner-hero-content">
+    <div class="hero-left">
+     
+      <p class="hero-tag-line">Portafolio de Servicios</p>
+      <h1 class="inner-hero-title">
+        Soluciones<br><em>Estratégicas</em><br>para tu futuro
+      </h1>
+      <p class="inner-hero-desc">
+        Descubre el portafolio de servicios financieros diseñados exclusivamente para proteger tu presente y catapultar tu futuro con claridad y propósito.
+      </p>
+      
+    </div>
+    <div class="hero-right">
+      <div class="hero-service-list">
+        <div class="hero-service-item">
+          <span class="hsi-num">01</span>
+          <span class="hsi-name">Planeación de Retiro</span>
+          <svg class="hsi-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="hero-service-item">
+          <span class="hsi-num">02</span>
+          <span class="hsi-name">Seguros de Vida y Salud</span>
+          <svg class="hsi-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="hero-service-item">
+          <span class="hsi-num">03</span>
+          <span class="hsi-name">Protección Patrimonial</span>
+          <svg class="hsi-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="hero-service-item">
+          <span class="hsi-num">04</span>
+          <span class="hsi-name">Asesoría para Empresas</span>
+          <svg class="hsi-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="hero-service-item">
+          <span class="hsi-num">05</span>
+          <span class="hsi-name">Inversión Inteligente</span>
+          <svg class="hsi-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="hero-service-item">
+          <span class="hsi-num">06</span>
+          <span class="hsi-name">Educación Financiera</span>
+          <svg class="hsi-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-block reveal">
+      <span class="stat-num" data-target="6">0</span>
+      <span class="stat-label">Áreas de especialidad</span>
+    </div>
+    <div class="stat-block reveal delay-1">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Planes personalizados</span>
+    </div>
+    <div class="stat-block reveal delay-2">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Acompañamiento continuo</span>
+    </div>
+    <div class="stat-block reveal delay-3">
+      <span class="stat-num">5★</span>
+      <span class="stat-label">Satisfacción de clientes</span>
+    </div>
+  </div>
+</section>
+
+<section id="intro-text">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="intro-left reveal">
+        <p class="section-tag">¿Por qué elegirme?</p>
+        <h2 class="section-title" style="color:var(--text-main)">Una asesoría que va más allá de los <em>números</em></h2>
+        <p class="intro-desc">Cada decisión financiera tiene un impacto real en tu vida. Mi enfoque combina análisis técnico con una escucha genuina, creando estrategias que se adaptan a tu realidad y tus sueños.</p>
+        <div class="intro-highlight">
+          "No vendemos productos, construimos planes de vida financiera."
+        </div>
+      </div>
+      <div class="intro-right reveal delay-2">
+        <div class="intro-pillars">
+          <div class="intro-pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" width="22" height="22"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <p class="pillar-name">Diagnóstico gratuito</p>
+              <p class="pillar-desc">Comenzamos entendiendo tu situación sin compromiso.</p>
+            </div>
+          </div>
+          <div class="intro-pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" width="22" height="22"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <p class="pillar-name">Estrategia personalizada</p>
+              <p class="pillar-desc">Tu plan es único, como lo son tus metas y tu vida.</p>
+            </div>
+          </div>
+          <div class="intro-pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <p class="pillar-name">Acompañamiento continuo</p>
+              <p class="pillar-desc">Te apoyo en cada etapa, no solo en la firma.</p>
+            </div>
+          </div>
+          <div class="intro-pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <p class="pillar-name">Transparencia total</p>
+              <p class="pillar-desc">Sin letras pequeñas, sin sorpresas, solo claridad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services-detail">
+  <div class="services-section-bg"></div>
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <p class="section-tag">Áreas de Especialidad</p>
+      <h2 class="section-title" style="color:var(--text-main)">Asesoría integral <em>a tu medida</em></h2>
+    </div>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" onclick="filterEntries('all',this)">Todos</button>
+      <button class="filter-tab" onclick="filterEntries('personal',this)">Personal</button>
+      <button class="filter-tab" onclick="filterEntries('empresas',this)">Empresas</button>
+      <button class="filter-tab" onclick="filterEntries('inversion',this)">Inversión</button>
+    </div>
+  </div>
+
+  <div class="services-list" id="services-list">
+
+    <div class="svc-entry reveal" data-cat="personal">
+      <div class="svc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&q=80&w=1000" alt="Planeación de Retiro" loading="lazy">
+        <div class="svc-img-overlay"></div>
+        <span class="svc-num-big">01</span>
+        <span class="svc-cat-badge">Planeación Personal</span>
+      </div>
+      <div class="svc-body">
+        <p class="svc-tag">Bienestar a Largo Plazo</p>
+        <h3 class="svc-title">Planeación de Retiro</h3>
+        <p class="svc-desc">No dejes tu futuro al azar. Diseño estrategias personalizadas a través de instrumentos seguros que aseguran tu tranquilidad económica en la etapa de retiro, adaptadas a tu ritmo de vida y tus metas.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Análisis de pensión y afore</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Planes personales de retiro (PPR)</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Estrategias con beneficios fiscales</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Proyección de ingreso a largo plazo</li>
+        </ul>
+        <a href="contacto.html" class="svc-link">
+          Agendar diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="svc-entry reverse reveal" data-cat="personal">
+      <div class="svc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1000" alt="Seguros de Vida y Salud" loading="lazy">
+        <div class="svc-img-overlay"></div>
+        <span class="svc-num-big">02</span>
+        <span class="svc-cat-badge">Protección Familiar</span>
+      </div>
+      <div class="svc-body">
+        <p class="svc-tag">Coberturas Integrales</p>
+        <h3 class="svc-title">Seguros de Vida y Salud</h3>
+        <p class="svc-desc">Coberturas integrales, nacionales e internacionales, que garantizan respaldo económico y tranquilidad ante cualquier imprevisto médico o situación de vida que pueda surgir.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Gastos Médicos Mayores</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Seguros de vida temporales y vitalicios</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Coberturas por invalidez</li>
+        </ul>
+        <a href="contacto.html" class="svc-link">
+          Agendar diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="svc-entry reveal" data-cat="personal">
+      <div class="svc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1000" alt="Protección Patrimonial" loading="lazy">
+        <div class="svc-img-overlay"></div>
+        <span class="svc-num-big">03</span>
+        <span class="svc-cat-badge">Patrimonio</span>
+      </div>
+      <div class="svc-body">
+        <p class="svc-tag">Blindaje y Legado</p>
+        <h3 class="svc-title">Protección Patrimonial</h3>
+        <p class="svc-desc">Blindamos tu patrimonio contra riesgos externos y aseguramos una transmisión generacional sin contratiempos, para que lo que construiste hoy permanezca para quienes más quieres.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Fideicomisos y testamentos financieros</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Blindaje de bienes inmuebles</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Transición de herencias</li>
+        </ul>
+        <a href="contacto.html" class="svc-link">
+          Agendar diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="svc-entry reverse dark reveal" data-cat="empresas">
+      <div class="svc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1000" alt="Asesoría para Empresas" loading="lazy">
+        <div class="svc-img-overlay"></div>
+        <span class="svc-num-big">04</span>
+        <span class="svc-cat-badge">Sector Empresarial</span>
+      </div>
+      <div class="svc-body">
+        <p class="svc-tag">Continuidad del Negocio</p>
+        <h3 class="svc-title">Asesoría para Empresas</h3>
+        <p class="svc-desc">Protegemos la continuidad de tu negocio y valoramos a tu equipo. Acompaño a Pymes y corporativos en la creación de soluciones que aseguran la retención de talento y blindan la operatividad.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Seguros de Socios (Hombre Clave)</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Seguros colectivos de Vida y Salud</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Estrategias de retención de talento</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Planeación financiera corporativa</li>
+        </ul>
+        <a href="contacto.html" class="svc-link">
+          Agendar diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="svc-entry reveal" data-cat="inversion">
+      <div class="svc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1000" alt="Inversión Inteligente" loading="lazy">
+        <div class="svc-img-overlay"></div>
+        <span class="svc-num-big">05</span>
+        <span class="svc-cat-badge">Crecimiento</span>
+      </div>
+      <div class="svc-body">
+        <p class="svc-tag">Tu dinero, trabajando</p>
+        <h3 class="svc-title">Inversión Inteligente</h3>
+        <p class="svc-desc">Ponemos tu dinero a trabajar de forma eficiente con portafolios diversificados según tu perfil de riesgo y horizonte de inversión. El camino correcto hacia tus metas financieras.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Fondos nacionales e internacionales</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Estrategias de interés compuesto</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Metas específicas: educación, vivienda</li>
+        </ul>
+        <a href="contacto.html" class="svc-link">
+          Agendar diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="svc-entry reverse reveal" data-cat="personal">
+      <div class="svc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=1000" alt="Educación Financiera" loading="lazy">
+        <div class="svc-img-overlay"></div>
+        <span class="svc-num-big">06</span>
+        <span class="svc-cat-badge">Formación</span>
+      </div>
+      <div class="svc-body">
+        <p class="svc-tag">El conocimiento es poder</p>
+        <h3 class="svc-title">Educación Financiera</h3>
+        <p class="svc-desc">El conocimiento es la mejor inversión. Talleres y asesorías 1 a 1 para empoderarte con herramientas y comprensión del mercado que te permitan tomar decisiones con confianza.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Sesiones de finanzas personales</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Talleres corporativos</li>
+          <li class="svc-feat"><span class="svc-feat-dot"></span>Dominio de presupuesto y ahorro</li>
+        </ul>
+        <a href="contacto.html" class="svc-link">
+          Agendar diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div></section>
+
+<section id="process">
+  <div class="section-inner">
+    <div class="process-header reveal">
+      <p class="section-tag" style="justify-content:center">¿Cómo funciona?</p>
+      <h2 class="section-title" style="color:var(--white)">Tu camino hacia la <em>libertad financiera</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num-wrap">
+          <span class="step-num">1</span>
+        </div>
+        <h4 class="step-title">Diagnóstico inicial</h4>
+        <p class="step-desc">Conversación sin costo donde entiendo tu situación, metas y necesidades actuales.</p>
+      </div>
+      <div class="process-step reveal delay-1">
+        <div class="step-num-wrap">
+          <span class="step-num">2</span>
+        </div>
+        <h4 class="step-title">Diseño del plan</h4>
+        <p class="step-desc">Creo una estrategia personalizada con las mejores soluciones para tu perfil y objetivos.</p>
+      </div>
+      <div class="process-step reveal delay-2">
+        <div class="step-num-wrap">
+          <span class="step-num">3</span>
+        </div>
+        <h4 class="step-title">Implementación</h4>
+        <p class="step-desc">Ponemos en marcha el plan con total claridad, sin letra pequeña ni sorpresas.</p>
+      </div>
+      <div class="process-step reveal delay-3">
+        <div class="step-num-wrap">
+          <span class="step-num">4</span>
+        </div>
+        <h4 class="step-title">Seguimiento continuo</h4>
+        <p class="step-desc">Te acompaño en cada etapa, ajustando la estrategia conforme tu vida evoluciona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brochure-band">
+  <div class="section-inner">
+    <div class="brochure-inner reveal">
+      <div class="brochure-text">
+        <h3>Descarga nuestro <em>Brochure Corporativo</em></h3>
+        <p>Todos nuestros servicios, misión, visión y propuesta de valor en un documento diseñado especialmente para ti.</p>
+      </div>
+      <a href="Imagenes/BROCHURE_ARA.pdf" download class="btn-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar Brochure PDF
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="cta-band">
+  <div class="section-inner cta-inner reveal">
+    <div class="cta-ornament"></div>
+    <h2 class="cta-title">¿Listo para asegurar<br>tu <em>tranquilidad financiera</em>?</h2>
+    <p class="cta-sub">Una conversación puede cambiar el rumbo de tu futuro. Agenda una consulta gratuita y sin compromiso.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/525521146785" target="_blank" rel="noopener noreferrer" class="cta-btn-dark">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar en WhatsApp
+      </a>
+      <a href="contacto.html" class="cta-btn-outline">
+        Formulario de contacto
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="cta-trust">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Consulta gratuita
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Sin compromisos
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Respuesta en 24 hrs
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Atención personalizada
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <img src="Imagenes/logo.png" alt="Ara Escobedo" class="footer-logo-img">
+      <p class="footer-desc">Soluciones financieras personalizadas para proteger tu patrimonio, asegurar tu retiro y construir tranquilidad para el futuro.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/525521146785" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/retiro_y_seguros_con_ara/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1DnnH8zAA6/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Páginas</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="services.html">Servicios</a></li>
+        <li><a href="contacto.html">Contáctame</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Servicios</h4>
+      <ul class="footer-links">
+        <li><a href="#services-detail">Planeación de Retiro</a></li>
+        <li><a href="#services-detail">Seguros de Vida</a></li>
+        <li><a href="#services-detail">Protección Patrimonial</a></li>
+        <li><a href="#services-detail">Inversión Inteligente</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Contacto</h4>
+      <div class="footer-contact-info">
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>55 2114 6785</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>@retiro_y_seguros_con_ara</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Ciudad de México, México</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Ara Escobedo · Asesoría Financiera · Todos los derechos reservados.</p>
+    <a href="Imagenes/BROCHURE_ARA.pdf" download style="display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;opacity:1;transition:opacity .3s;" onmouseenter="this.style.opacity='.7'" onmouseleave="this.style.opacity='1'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Brochure PDF
+    </a>
+  </div>
+</footer>
+
+<script>
+/* ── cursor ── */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.addEventListener('mousemove', e => {
+    cursor.style.left    = e.clientX + 'px';
+    cursor.style.top     = e.clientY + 'px';
+    cursorRing.style.left = e.clientX + 'px';
+    cursorRing.style.top  = e.clientY + 'px';
+  });
+}
+
+/* ── navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+/* ── mobile menu ── */
+const menuToggle   = document.getElementById('mobile-menu');
+const navLinks     = document.getElementById('nav-links');
+const navLinkItems = document.querySelectorAll('.nav-link');
+function toggleMenu() {
+  menuToggle.classList.toggle('active');
+  navLinks.classList.toggle('active');
+  document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+}
+menuToggle.addEventListener('click', toggleMenu);
+menuToggle.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ')toggleMenu(); });
+navLinkItems.forEach(item => item.addEventListener('click', () => { if(navLinks.classList.contains('active')) toggleMenu(); }));
+
+/* ── scroll reveal ── */
+const reveals  = document.querySelectorAll('.reveal');
+const revObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 60);
+      revObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+reveals.forEach(el => revObserver.observe(el));
+
+/* ── filter entries ── */
+function filterEntries(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const entries = document.querySelectorAll('.svc-entry');
+  entries.forEach(entry => {
+    const match = cat === 'all' || entry.getAttribute('data-cat') === cat;
+    if (match) {
+      entry.style.display = '';
+      requestAnimationFrame(() => {
+        entry.style.opacity = '0';
+        entry.style.transform = 'translateY(24px)';
+        setTimeout(() => {
+          entry.style.transition = 'opacity .45s ease, transform .45s ease';
+          entry.style.opacity = '1';
+          entry.style.transform = 'translateY(0)';
+        }, 40);
+      });
+    } else {
+      entry.style.transition = 'opacity .3s ease';
+      entry.style.opacity = '0';
+      setTimeout(() => { entry.style.display = 'none'; }, 320);
+    }
+  });
+}
+
+/* ── animated counter ── */
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 1400;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const counterEls = document.querySelectorAll('.stat-num[data-target]');
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target, parseInt(e.target.dataset.target), '+');
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counterEls.forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>
